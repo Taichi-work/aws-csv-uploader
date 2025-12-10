@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSV Uploader</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>CSVファイルアップロード</h2>
+
+<div id="dropZone">
+  📁 ここにCSVファイルをドラッグ＆ドロップ<br>
+  <small>または下のボタンでファイルを選択</small>
+</div>
+
+<input type="file" id="fileInput" accept=".csv" multiple style="display:none" />
+
+<div class="button-group">
+  <button class="btn-secondary" onclick="fileInput.click()">ファイル選択</button>
+  <button class="btn-primary" onclick="uploadAllFiles()">アップロード</button>
+  <button class="btn-danger" onclick="clearAllFiles()">クリア</button>
+</div>
+
+<!-- ファイルプレビューセクション -->
+<div id="filePreviewSection" style="display:none;">
+  <h3>選択されたファイル</h3>
+  <ul id="fileList"></ul>
+</div>
+
+<div id="overlay">
+  <div class="spinner"></div>
+  <p>アップロード中...</p>
+</div>
+
+<h2>CSVデータ一覧</h2>
+
+<div class="search-box">
+  <input type="text" id="searchInput" oninput="applySearch()" placeholder="UserId / File Name で検索">
+</div>
+
+<div class="table-wrap">
+  <table id="csv-table">
+    <thead>
+      <tr>
+        <th data-column="rowNumber">Row ▲▼</th>
+        <th data-column="fileId">File Name ▲▼</th>
+        <th data-column="UserId">UserId ▲▼</th>
+        <th data-column="Operator">Operator ▲▼</th>
+        <th data-column="Enabled">Enabled ▲▼</th>
+        <th data-column="ExpirationDate">ExpirationDate ▲▼</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div id="detailModal">
+  <div>
+    <h3>詳細情報</h3>
+    <pre id="modalContent"></pre>
+    <button class="btn-secondary" onclick="closeModal()">閉じる</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
